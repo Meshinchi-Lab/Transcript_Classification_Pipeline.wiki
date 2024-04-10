@@ -18,7 +18,7 @@ We can leverage PacBio's long reads, which (in contrast to short read technologi
 
 To perform isoform classification, we employ the [Isoseq](https://isoseq.how/) suite of tools, including the [Pigeon Classifier](https://isoseq.how/classification/pigeon.html). A tool for classification of long read transcripts from PacBio data. Isoseq tools will allow us to start from a 'raw' bam file, clean them, align them to a reference, group them according to exon similarity and categorize them based on their exon structure. 
 
-!(images/classification.)
+!(images/classification.png)
 
 ### The Pipeline
 
