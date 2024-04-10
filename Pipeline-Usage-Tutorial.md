@@ -20,8 +20,24 @@ To perform isoform classification, we employ the [Isoseq](https://isoseq.how/) s
 
 ![](https://github.com/Meshinchi-Lab/Transcript_Classification_Pipeline/blob/main/images/classification.png)
 
+[Classification Categories](https://isoseq.how/classification/categories)
+
 ### The Pipeline
 
+This pipeline is written using the the workflow manager Nextflow (DSL2) and is intended to be run on the Fred Hutch HPC within a conda environment. It uses a main.nf script which relies on module scripts to build a full workflow. It can be thought of similar to functionalizing workflows in Python, where the main workflow is made much more interpretable when it is separated into component functions, but here the functions are full scripts themselves. 
 
+There are a ton of great resources for learning about Nextflow, not least of which is the [SciWiki](https://sciwiki.fredhutch.org/hdc/workflows/workflow_background/), which has lots of great information for troubleshooting and details specific to running on our HPC. Data scientists here at The Hutch have provided template examples and I used [this](https://github.com/FredHutch/workflow-template-nextflow/tree/main) one in particular to create the outline for this pipeline. The workflow-managers channel on the FH-data slack channel is also a great resource to query when troubleshooting. Of course, nothing is a replacement for the actual [documentation](https://www.nextflow.io/docs/latest/index.html) and Nextflow's is particularly good!
 
 ## Walk Through
+
+1. First, you should have a collection of bam files which are 'raw' from the PacBio sequencer but have been run through 'ccs'. This collection of data is typically large so a good place to store it is the _scratch_ drive. 
+
+If you need to check to see if your bam files are in the appropriate state, you can make use of `samtools view -H` which will yield something like this;
+
+@PG     ID:pbmm2        PN:pbmm2        VN:1.13.0 (commit v1.13.0-2-gbcd99f5)   CL:pbmm2 align --preset ISOSEQ --sort 6400-SM-0120.bam Homo_sapiens.GRCh38.dna.primary_assembly.fa PAUZRY.pbmm2mapped.bam 
+
+The @PG stands for program and indicates which commands have been run on our file. In the above file, I can see that pbmm2 was used to align this bam file and I can even find the command line argument which was run to generate it. We are looking for 'ccs' and nothing else to have been run on your input bam files. 
+
+2. Clone this repository down to where you want it
+
+`git clone `
