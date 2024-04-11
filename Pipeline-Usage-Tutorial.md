@@ -40,4 +40,26 @@ The @PG stands for program and indicates which commands have been run on our fil
 
 2. Clone this repository down to where you want it
 
-`git clone `
+`git clone https://github.com/Meshinchi-Lab/Transcript_Classification_Pipeline.git`
+
+3. SSH to the HPC
+
+`ssh username@rhino`
+
+The next step should be optional, but through some quirk of conda on gizmo that I haven't yet resolved, running the batch script from the head node lead to errors loading the conda environment and it was simply easier to run grabnode and batch the script from there. In the future, this script should perhaps use a container and that should solve this problem but for now, if it gives you an error, try this. 
+
+`grabnode` 
+
+4. Edit _run_main.sh_
+
+This script is what batches the Nextflow run to gizmo and contains all the params. It should be pretty self explanatory from the help message in _main.nf_ so make your necessary changes. 
+
+A note: Unless the reference genome has changed from GRCh38, you can likely still use the listed paths for the classification reference data. This was downloaded from PacBio [here](https://downloads.pacbcloud.com/public/dataset/MAS-Seq/REF-pigeon_ref_sets/) and these tools are very finicky about using their specifically formatted reference datasets. 
+
+5. Batch out the run
+
+Run the script with `sbatch run_main.sh`
+
+I like to check and make sure it's running for the first bit using `watch squeue -u username`
+
+Good luck!
