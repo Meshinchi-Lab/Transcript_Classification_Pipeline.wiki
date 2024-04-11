@@ -30,7 +30,9 @@ There are a ton of great resources for learning about Nextflow, not least of whi
 
 ## Walk Through
 
-1. First, you should have a collection of bam files which are 'raw' from the PacBio sequencer but have been run through 'ccs'. This collection of data is typically large so a good place to store it is the _scratch_ drive. 
+### 1. Collect your files
+
+First, you should have a collection of bam files which are 'raw' from the PacBio sequencer but have been run through 'ccs'. This collection of data is typically large so a good place to store it is the _scratch_ drive. 
 
 If you need to check to see if your bam files are in the appropriate state, you can make use of `samtools view -H` which will yield something like this;
 
@@ -38,11 +40,11 @@ If you need to check to see if your bam files are in the appropriate state, you 
 
 The @PG stands for program and indicates which commands have been run on our file. In the above file, I can see that pbmm2 was used to align this bam file and I can even find the command line argument which was run to generate it. We are looking for 'ccs' and nothing else to have been run on your input bam files. 
 
-2. Clone this repository down to where you want it
+### 2. Clone this repository down to where you want it
 
 `git clone https://github.com/Meshinchi-Lab/Transcript_Classification_Pipeline.git`
 
-3. SSH to the HPC
+### 3. SSH to the HPC
 
 `ssh username@rhino`
 
@@ -50,13 +52,13 @@ The next step should be optional, but through some quirk of conda on gizmo that 
 
 `grabnode` 
 
-4. Edit _run_main.sh_
+### 4. Edit _run_main.sh_
 
 This script is what batches the Nextflow run to gizmo and contains all the params. It should be pretty self explanatory from the help message in _main.nf_ so make your necessary changes. 
 
 A note: Unless the reference genome has changed from GRCh38, you can likely still use the listed paths for the classification reference data. This was downloaded from PacBio [here](https://downloads.pacbcloud.com/public/dataset/MAS-Seq/REF-pigeon_ref_sets/) and these tools are very finicky about using their specifically formatted reference datasets. 
 
-5. Batch out the run
+### 5. Batch out the run
 
 Run the script with `sbatch run_main.sh`
 
